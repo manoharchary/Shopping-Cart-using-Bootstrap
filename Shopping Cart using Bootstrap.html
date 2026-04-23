@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        .product-img {
+            height: 250px;
+            object-fit: contain;
+            padding: 1rem;
+        }
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+        }
+        /* Show active section */
+        .active-section {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand cursor-pointer fw-bold" onclick="showSection('homeSection')">🛍️ E-Shop</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <div class="text-white ms-3 cursor-pointer" onclick="changeLocation()" id="locationText">
+                    <small class="d-block text-white-50" style="font-size: 0.75rem; line-height: 1;">Deliver to</small>
+                    <span class="fw-bold">Hyderabad 500039</span>
+                </div>
+
+                <form class="d-flex mx-auto w-50 my-2 my-lg-0" onsubmit="event.preventDefault(); searchItem();">
+                    <input class="form-control rounded-start" type="search" id="searchInput" placeholder="🔍 Search 'mobiles' or 'watches'">
+                    <button class="btn btn-danger rounded-end" type="button" onclick="searchItem()">Search</button>
+                </form>
+
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <span class="nav-link text-white fw-bold cursor-pointer" onclick="changeLanguage()" id="langText">ENG</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link text-white fw-bold cursor-pointer text-danger" onclick="openOrders()">Orders & Returns</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link text-white fw-bold cursor-pointer" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</span>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-outline-light fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal">LOGIN</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <div id="homeSection" class="page-section active-section text-center">
+            <h2 class="mb-4">Browse Categories</h2>
+            <div class="row justify-content-center gap-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm cursor-pointer h-100" onclick="showSection('mobilesSection')">
+                        <div class="card-body">
+                            <h3 class="text-primary mt-3">📱 Mobiles</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm cursor-pointer h-100" onclick="showSection('watchesSection')">
+                        <div class="card-body">
+                            <h3 class="text-primary mt-3">⌚ Watches</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobilesSection" class="page-section">
+            <h3 class="mb-4">📱 Mobiles</h3>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+                <div class="col">
+                    <div class="card h-100 text-center shadow-sm">
+                        <img src="https://via.placeholder.com/150" class="card-img-top product-img" alt="iPhone 15">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">iPhone 15</h5>
+                            <p class="card-text text-muted mb-1">128 GB | Pink</p>
+                            <p class="mb-1">⭐⭐⭐⭐☆ 4.5</p>
+                            <h5 class="text-success fw-bold">₹78,900</h5>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-dark w-100 mb-2" onclick="addToCart('iPhone 15', 78900)">Add to Cart</button>
+                                <button class="btn btn-warning w-100 fw-bold" onclick="orderNow('iPhone 15', 78900)">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 text-center shadow-sm">
+                        <img src="https://via.placeholder.com/150" class="card-img-top product-img" alt="Samsung s24">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Samsung s24</h5>
+                            <p class="card-text text-muted mb-1">256 GB | Grey</p>
+                            <p class="mb-1">⭐⭐⭐⭐⭐ 5.0</p>
+                            <h5 class="text-success fw-bold">₹74,999</h5>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-dark w-100 mb-2" onclick="addToCart('Samsung s24', 74999)">Add to Cart</button>
+                                <button class="btn btn-warning w-100 fw-bold" onclick="orderNow('Samsung s24', 74999)">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+        </div>
+
+        <div id="watchesSection" class="page-section">
+            <h3 class="mb-4">⌚ Watches</h3>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-5 g-4">
+                <div class="col">
+                    <div class="card h-100 text-center shadow-sm">
+                        <img src="https://via.placeholder.com/150" class="card-img-top product-img" alt="Rolex">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Rolex</h5>
+                            <p class="mb-1">⭐⭐⭐⭐☆ 4.5</p>
+                            <h5 class="text-success fw-bold">₹9,50,000</h5>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-dark w-100 mb-2" onclick="addToCart('Rolex', 950000)">Add to Cart</button>
+                                <button class="btn btn-warning w-100 fw-bold" onclick="orderNow('Rolex', 950000)">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 text-center shadow-sm">
+                        <img src="https://via.placeholder.com/150" class="card-img-top product-img" alt="Patek Philippe">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Patek Philippe</h5>
+                            <p class="mb-1">⭐⭐⭐⭐⭐ 5.0</p>
+                            <h5 class="text-success fw-bold">₹35,00,000</h5>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-dark w-100 mb-2" onclick="addToCart('Patek Philippe', 3500000)">Add to Cart</button>
+                                <button class="btn btn-warning w-100 fw-bold" onclick="orderNow('Patek Philippe', 3500000)">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title w-100 fw-bold">Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="text" id="loginUser" class="form-control mb-3" placeholder="Username (Hint: tkd-naveen)">
+                    <input type="password" id="loginPass" class="form-control mb-3" placeholder="Password (Hint: 24ag1a05be)">
+                    <button class="btn btn-danger w-100 fw-bold mb-3" onclick="processLogin()">Login</button>
+                    <div class="d-flex justify-content-between">
+                        <a href="#" class="text-danger text-decoration-none fw-bold" data-bs-toggle="modal" data-bs-target="#signupModal">Create account</a>
+                        <a href="#" class="text-danger text-decoration-none fw-bold">Forgot password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center shadow-lg">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title w-100 fw-bold">Create a New Account</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="text" class="form-control mb-3" placeholder="Full Name">
+                    <input type="email" class="form-control mb-3" placeholder="Email Address">
+                    <input type="text" class="form-control mb-3" placeholder="Mobile Number">
+                    <input type="password" class="form-control mb-3" placeholder="Create Password">
+                    <button class="btn btn-danger w-100 fw-bold mb-3" onclick="createAccount()">Submit</button>
+                    <a href="#" class="text-danger text-decoration-none fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal">Already have an account? Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialization
+        window.onload = function () {
+            loadSavedLocation();
+            loadSavedLanguage();
+            updateCartCount();
+        };
+
+        // Navigation Logic (SPA Behavior)
+        function showSection(sectionId) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-section'));
+            document.getElementById(sectionId).classList.add('active-section');
+            // Clear search bar
+            document.getElementById('searchInput').value = ''; 
+        }
+
+        function searchItem() {
+            let value = document.getElementById("searchInput").value.trim().toLowerCase();
+            if (value === "") {
+                alert("Please enter a product category (mobiles, watches).");
+                return;
+            }
+            if (value.includes("mobile") || value.includes("phone")) {
+                showSection('mobilesSection');
+            } else if (value.includes("watch")) {
+                showSection('watchesSection');
+            } else {
+                alert("No results found for: " + value);
+            }
+        }
+
+        // Location & Language Storage
+        function changeLocation() {
+            let place = prompt("Enter your delivery location:");
+            if (place && place.trim() !== "") {
+                localStorage.setItem("userLocation", place.trim());
+                loadSavedLocation();
+            }
+        }
+
+        function loadSavedLocation() {
+            let saved = localStorage.getItem("userLocation");
+            if (saved) {
+                document.getElementById("locationText").innerHTML = `
+                    <small class="d-block text-white-50" style="font-size: 0.75rem; line-height: 1;">Deliver to</small>
+                    <span class="fw-bold">${saved}</span>`;
+            }
+        }
+
+        function changeLanguage() {
+            let lang = prompt("Enter language (ENG / HIN / TEL):");
+            if (lang && lang.trim() !== "") {
+                localStorage.setItem("userLanguage", lang.toUpperCase().trim());
+                loadSavedLanguage();
+            }
+        }
+
+        function loadSavedLanguage() {
+            let savedLang = localStorage.getItem("userLanguage");
+            if (savedLang) {
+                document.getElementById("langText").innerText = savedLang;
+            }
+        }
+
+        // Cart & Order Logic
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ name: name, price: price });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(`🛒 ${name} added to cart!`);
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementById("cartCount").innerText = cart.length;
+        }
+
+        function openCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (cart.length === 0) {
+                alert("Your cart is empty 🛒");
+                return;
+            }
+            let total = 0;
+            let message = "Items in your cart:\n\n";
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} - ₹${item.price.toLocaleString('en-IN')}\n`;
+                total += item.price;
+            });
+            message += `\nTotal: ₹${total.toLocaleString('en-IN')}`;
+            alert(message);
+        }
+
+        function orderNow(name, price) {
+            let orders = JSON.parse(localStorage.getItem("orders")) || [];
+            orders.push({ name: name, price: price, date: new Date().toLocaleDateString() });
+            localStorage.setItem("orders", JSON.stringify(orders));
+            alert(`✅ Order successfully placed for ${name}!`);
+        }
+
+        function openOrders() {
+            let orders = JSON.parse(localStorage.getItem("orders")) || [];
+            if (orders.length === 0) {
+                alert("No orders placed yet 📦");
+                return;
+            }
+            let message = "Your Order History:\n\n";
+            orders.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} (₹${item.price.toLocaleString('en-IN')}) - Ordered on ${item.date}\n`;
+            });
+            alert(message);
+        }
+
+        // Auth Logic
+        function processLogin() {
+            let user = document.getElementById("loginUser").value;
+            let pass = document.getElementById("loginPass").value;
+
+            if (user === "tkd-naveen" && pass === "24ag1a05be") {
+                alert("Login Successful! Welcome " + user);
+                // Hide modal using Bootstrap JS API
+                let loginModalEl = document.getElementById('loginModal');
+                let modal = bootstrap.Modal.getInstance(loginModalEl);
+                modal.hide();
+                document.getElementById("loginUser").value = "";
+                document.getElementById("loginPass").value = "";
+            } else {
+                alert("Invalid Username or Password.");
+            }
+        }
+
+        function createAccount() {
+            alert("Account created successfully! Please proceed to login.");
+            // Switch to login modal
+            let signupModalEl = document.getElementById('signupModal');
+            let sModal = bootstrap.Modal.getInstance(signupModalEl);
+            sModal.hide();
+            let loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+    </script>
+</body>
+</html>
